@@ -19,7 +19,8 @@ import {
   type AddAppointmentInput,
 } from './clinicLogic';
 
-const STORAGE_KEY = 'temu_clinic_demo_v1';
+const STORAGE_KEY = 'kabari_clinic_demo_v1';
+const LEGACY_STORAGE_KEY = 'temu_clinic_demo_v1';
 
 export interface UndoToastState {
   id: number;
@@ -37,7 +38,8 @@ function readClinicOverrideFromUrl(): string | undefined {
 function loadInitialState(): ClinicState {
   const urlClinicOverride = readClinicOverrideFromUrl();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as ClinicState;
       if (parsed && parsed.settings && Array.isArray(parsed.doctors) && Array.isArray(parsed.appointments)) {

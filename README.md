@@ -1,4 +1,4 @@
-# Temu — Asisten Jadwal & WhatsApp Klinik
+# Kabari — Asisten Jadwal & WhatsApp Klinik
 
 Demo aplikasi web simpel untuk admin & pemilik klinik mengatur jadwal pasien, mengirim pengingat WhatsApp otomatis, dan mengabari seluruh pasien dalam 1 klik saat dokter mendadak berhalangan.
 

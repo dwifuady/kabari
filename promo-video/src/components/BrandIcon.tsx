@@ -1,6 +1,6 @@
 import React from "react";
 
-export const TemuLogoIcon: React.FC<{ readonly size?: number }> = ({
+export const KabariLogoIcon: React.FC<{ readonly size?: number }> = ({
   size = 88,
 }) => (
   <svg

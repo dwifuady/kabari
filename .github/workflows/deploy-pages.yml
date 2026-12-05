@@ -1,4 +1,4 @@
-name: Deploy Temu to GitHub Pages
+name: Deploy Kabari to GitHub Pages
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
 
       - name: Run tests & build
         env:
-          VITE_BASE_PATH: /temu/
+          VITE_BASE_PATH: /kabari/
         run: |
           npm test
           npm run build

@@ -30,7 +30,7 @@ export function TopBar({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
-                  Temu
+                  Kabari
                 </span>
                 <span className="rounded-full bg-[#0A7EA4]/10 px-2 py-0.5 text-[11px] font-medium text-[#0A7EA4]">
                   Demo Klinik

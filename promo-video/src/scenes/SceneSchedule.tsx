@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { FONT_FAMILY } from "../fonts";
-import { TemuLogoIcon } from "../components/BrandIcon";
+import { KabariLogoIcon } from "../components/BrandIcon";
 
 type Props = {
   readonly clinicName: string;
@@ -59,7 +59,7 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
             }),
           }}
         >
-          <TemuLogoIcon size={isPortrait ? 68 : 64} />
+          <KabariLogoIcon size={isPortrait ? 68 : 64} />
           <div>
             <div
               style={{
@@ -69,7 +69,7 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
                 letterSpacing: "-0.02em",
               }}
             >
-              Temu
+              Kabari
             </div>
             <div style={{ fontSize: isPortrait ? 28 : 24, color: "#0A7EA4", fontWeight: 600 }}>
               Asisten Jadwal &amp; WA Klinik
@@ -154,9 +154,9 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <TemuLogoIcon size={48} />
+            <KabariLogoIcon size={48} />
             <div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#1D1D1F" }}>Temu</div>
+              <div style={{ fontSize: 28, fontWeight: 700, color: "#1D1D1F" }}>Kabari</div>
               <div style={{ fontSize: 22, color: "#6E6E73" }}>{clinicName}</div>
             </div>
           </div>

@@ -1,8 +1,8 @@
 {
-  "name": "temu",
+  "name": "kabari",
   "private": true,
   "version": "0.1.0",
-  "description": "Temu — Asisten jadwal pasien & pengingat WhatsApp simpel untuk klinik",
+  "description": "Kabari — Asisten jadwal pasien & pengingat WhatsApp simpel untuk klinik",
   "type": "module",
   "scripts": {
     "dev": "vite",

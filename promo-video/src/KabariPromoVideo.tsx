@@ -8,13 +8,13 @@ import { SceneWaAuto } from "./scenes/SceneWaAuto";
 import { SceneDoctorUnavailable } from "./scenes/SceneDoctorUnavailable";
 import { SceneCta } from "./scenes/SceneCta";
 
-export type TemuPromoProps = {
+export type KabariPromoProps = {
   readonly clinicName: string;
   readonly demoUrl: string;
 };
 
 // Total duration = 105 + 120 + 125 + 130 + 120 - (4 * 15) = 540 frames (18s @ 30fps)
-export const TemuPromoVideo: React.FC<TemuPromoProps> = ({
+export const KabariPromoVideo: React.FC<KabariPromoProps> = ({
   clinicName,
   demoUrl,
 }) => {

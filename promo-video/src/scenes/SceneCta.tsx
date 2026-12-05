@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { FONT_FAMILY } from "../fonts";
-import { TemuLogoIcon } from "../components/BrandIcon";
+import { KabariLogoIcon } from "../components/BrandIcon";
 
 type Props = {
   readonly demoUrl: string;
@@ -53,7 +53,7 @@ export const SceneCta: React.FC<Props> = ({ demoUrl }) => {
           }),
         }}
       >
-        <TemuLogoIcon size={isPortrait ? 124 : 112} />
+        <KabariLogoIcon size={isPortrait ? 124 : 112} />
       </Interactive.Div>
 
       <Interactive.Div
@@ -75,7 +75,7 @@ export const SceneCta: React.FC<Props> = ({ demoUrl }) => {
           }),
         }}
       >
-        Temu
+        Kabari
       </Interactive.Div>
 
       <Interactive.Div

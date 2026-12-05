@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { buildStateFromPreset, CLINIC_PRESETS } from '../data/presets';
 import { createSeedState } from '../data/seed';
 import type {
   AppointmentStatus,
@@ -19,7 +20,7 @@ import {
   type AddAppointmentInput,
 } from './clinicLogic';
 
-const STORAGE_KEY = 'kabari_clinic_demo_v1';
+const BASE_STORAGE_KEY = 'kabari_clinic_demo_v1';
 const LEGACY_STORAGE_KEY = 'temu_clinic_demo_v1';
 
 export interface UndoToastState {
@@ -28,54 +29,151 @@ export interface UndoToastState {
   previousState?: ClinicState;
 }
 
-function readClinicOverrideFromUrl(): string | undefined {
-  if (typeof window === 'undefined') return undefined;
-  const params = new URLSearchParams(window.location.search);
-  const klinik = params.get('klinik')?.trim();
-  return klinik || undefined;
+interface UrlDemoParams {
+  demoSlug?: string;
+  clinicOverride?: string;
+  roleOverride?: string;
+  clientOverride?: string;
+  practitionersOverride?: string[];
 }
 
-function loadInitialState(): ClinicState {
-  const urlClinicOverride = readClinicOverrideFromUrl();
+function readUrlDemoParams(): UrlDemoParams {
+  if (typeof window === 'undefined') return {};
+  const params = new URLSearchParams(window.location.search);
+  const demoSlug = params.get('demo')?.trim().toLowerCase() || undefined;
+  const clinicOverride = params.get('klinik')?.trim() || undefined;
+  const roleOverride = params.get('role')?.trim() || undefined;
+  const clientOverride = params.get('klien')?.trim() || undefined;
+  const rawPraktisi = params.get('praktisi')?.trim() || params.get('dokter')?.trim();
+  const practitionersOverride = rawPraktisi
+    ? rawPraktisi
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : undefined;
+
+  return {
+    demoSlug,
+    clinicOverride,
+    roleOverride,
+    clientOverride,
+    practitionersOverride,
+  };
+}
+
+function getStorageKey(demoSlug?: string): string {
+  return demoSlug ? `kabari_clinic_demo_${demoSlug}_v1` : BASE_STORAGE_KEY;
+}
+
+function buildFreshBaseState(params: UrlDemoParams): ClinicState {
+  const preset = params.demoSlug ? CLINIC_PRESETS[params.demoSlug] : undefined;
+  let base = preset ? buildStateFromPreset(preset) : createSeedState(params.clinicOverride);
+
+  if (params.clinicOverride) {
+    base = {
+      ...base,
+      settings: { ...base.settings, clinicName: params.clinicOverride },
+    };
+  }
+  if (params.roleOverride) {
+    base = {
+      ...base,
+      settings: { ...base.settings, providerLabel: params.roleOverride },
+    };
+  }
+  if (params.clientOverride) {
+    base = {
+      ...base,
+      settings: { ...base.settings, clientLabel: params.clientOverride },
+    };
+  }
+  if (params.practitionersOverride && params.practitionersOverride.length > 0) {
+    const names = params.practitionersOverride;
+    base = {
+      ...base,
+      doctors: base.doctors.map((doc, idx) =>
+        names[idx] ? { ...doc, name: names[idx] } : doc,
+      ),
+    };
+  }
+
+  return base;
+}
+
+function normalizeLoadedState(parsed: ClinicState): ClinicState {
+  return {
+    ...parsed,
+    settings: {
+      ...parsed.settings,
+      providerLabel: parsed.settings.providerLabel || 'Dokter',
+      clientLabel: parsed.settings.clientLabel || 'pasien',
+    },
+    doctorAlerts: Array.isArray(parsed.doctorAlerts) ? parsed.doctorAlerts : [],
+  };
+}
+
+function loadInitialState(params: UrlDemoParams): ClinicState {
+  const storageKey = getStorageKey(params.demoSlug);
   try {
     const raw =
-      window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      window.localStorage.getItem(storageKey) ??
+      (!params.demoSlug ? window.localStorage.getItem(LEGACY_STORAGE_KEY) : null);
+
     if (raw) {
       const parsed = JSON.parse(raw) as ClinicState;
-      if (parsed && parsed.settings && Array.isArray(parsed.doctors) && Array.isArray(parsed.appointments)) {
-        if (urlClinicOverride) {
-          return {
-            ...parsed,
-            settings: {
-              ...parsed.settings,
-              clinicName: urlClinicOverride,
-            },
+      if (
+        parsed &&
+        parsed.settings &&
+        Array.isArray(parsed.doctors) &&
+        Array.isArray(parsed.appointments)
+      ) {
+        let normalized = normalizeLoadedState(parsed);
+        if (params.clinicOverride) {
+          normalized = {
+            ...normalized,
+            settings: { ...normalized.settings, clinicName: params.clinicOverride },
           };
         }
-        return {
-          ...parsed,
-          doctorAlerts: Array.isArray(parsed.doctorAlerts) ? parsed.doctorAlerts : [],
-        };
+        if (params.roleOverride) {
+          normalized = {
+            ...normalized,
+            settings: { ...normalized.settings, providerLabel: params.roleOverride },
+          };
+        }
+        if (params.clientOverride) {
+          normalized = {
+            ...normalized,
+            settings: { ...normalized.settings, clientLabel: params.clientOverride },
+          };
+        }
+        return normalized;
       }
     }
   } catch {
-    // Fallback to seed state if localStorage is unavailable or corrupt.
+    // Fallback to fresh preset/seed state.
   }
-  return createSeedState(urlClinicOverride);
+  return buildFreshBaseState(params);
 }
 
 export function useClinicStore() {
-  const [state, setState] = useState<ClinicState>(() => loadInitialState());
+  const [urlParams] = useState<UrlDemoParams>(() => readUrlDemoParams());
+  const storageKey = getStorageKey(urlParams.demoSlug);
+
+  const [state, setState] = useState<ClinicState>(() => loadInitialState(urlParams));
   const [toast, setToast] = useState<UndoToastState | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
 
   useEffect(() => {
+    document.title = `Kabari — ${state.settings.clinicName}`;
+  }, [state.settings.clinicName]);
+
+  useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors in private browsing mode.
     }
-  }, [state]);
+  }, [state, storageKey]);
 
   useEffect(() => {
     if (!toast) return;
@@ -177,6 +275,7 @@ export function useClinicStore() {
     ) => {
       setState((prev) => {
         const doctor = prev.doctors.find((d) => d.id === doctorId);
+        const clientLower = prev.settings.clientLabel.toLowerCase();
         const nextState = applyDoctorUnavailableBatch(prev, {
           doctorId,
           dayOffset,
@@ -185,7 +284,7 @@ export function useClinicStore() {
           offer,
         });
         showToast(
-          `${appointmentIds.length} pasien ${doctor?.name ?? 'dokter'} sudah dikabari via WA`,
+          `${appointmentIds.length} ${clientLower} ${doctor?.name ?? prev.settings.providerLabel.toLowerCase()} sudah dikabari via WA`,
           prev,
         );
         return nextState;
@@ -198,7 +297,10 @@ export function useClinicStore() {
     (doctorId: string, dayOffset: DayOffset) => {
       setState((prev) => {
         const nextState = clearDoctorAlertInState(prev, doctorId, dayOffset);
-        showToast('Status praktik dokter dikembalikan normal', prev);
+        showToast(
+          `Status jadwal ${prev.settings.providerLabel.toLowerCase()} dikembalikan normal`,
+          prev,
+        );
         return nextState;
       });
     },
@@ -227,16 +329,18 @@ export function useClinicStore() {
     (name: string, specialty: string) => {
       const trimmedName = name.trim();
       if (!trimmedName) return;
-      const newDoctor: Doctor = {
-        id: `doc-${Date.now()}`,
-        name: trimmedName,
-        specialty: specialty.trim() || 'Dokter Praktik',
-        slots: ['09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30'],
-      };
-      setState((prev) => ({
-        ...prev,
-        doctors: [...prev.doctors, newDoctor],
-      }));
+      setState((prev) => {
+        const newDoctor: Doctor = {
+          id: `doc-${Date.now()}`,
+          name: trimmedName,
+          specialty: specialty.trim() || prev.settings.providerLabel,
+          slots: ['09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30'],
+        };
+        return {
+          ...prev,
+          doctors: [...prev.doctors, newDoctor],
+        };
+      });
       triggerSavedNotice();
     },
     [triggerSavedNotice],
@@ -254,7 +358,10 @@ export function useClinicStore() {
           doctorAlerts: prev.doctorAlerts.filter((a) => a.doctorId !== doctorId),
         };
         if (target) {
-          showToast(`${target.name} dihapus dari daftar dokter`, prev);
+          showToast(
+            `${target.name} dihapus dari daftar ${prev.settings.providerLabel.toLowerCase()}`,
+            prev,
+          );
         }
         return nextState;
       });
@@ -264,11 +371,11 @@ export function useClinicStore() {
 
   const resetDemoData = useCallback(() => {
     setState((prev) => {
-      const fresh = createSeedState(prev.settings.clinicName);
+      const fresh = buildFreshBaseState(urlParams);
       showToast('Data demo dikembalikan seperti awal', prev);
       return fresh;
     });
-  }, [showToast]);
+  }, [showToast, urlParams]);
 
   return {
     state,

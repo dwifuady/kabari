@@ -8,6 +8,8 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
     settings: {
       clinicName,
       clinicWhatsapp: '0812-3456-7890',
+      providerLabel: 'Dokter',
+      clientLabel: 'pasien',
       reminders: {
         hMinusOneEnabled: true,
         hMinusOneTime: '17:00',
@@ -36,7 +38,6 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
       },
     ],
     appointments: [
-      // HARI INI — drg. Rina Wijaya
       {
         id: 'apt-1',
         doctorId: 'doc-rina',
@@ -96,8 +97,6 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
         reminderSentAt: 'Kemarin 17.00',
         lastWaSummary: 'Belum dibalas pasien',
       },
-
-      // HARI INI — drg. Hendra Pratama
       {
         id: 'apt-6',
         doctorId: 'doc-hendra',
@@ -132,8 +131,6 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
         reminderSentAt: 'Kemarin 17.00',
         lastWaSummary: 'Belum dibalas pasien',
       },
-
-      // HARI INI — dr. Nadia Putri
       {
         id: 'apt-9',
         doctorId: 'doc-nadia',
@@ -157,8 +154,6 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
         reminderSentAt: 'Hari ini 11.30',
         lastWaSummary: 'Pengingat H-2 jam terkirim',
       },
-
-      // BESOK
       {
         id: 'apt-11',
         doctorId: 'doc-rina',
@@ -203,8 +198,6 @@ export function createSeedState(clinicNameOverride?: string): ClinicState {
         status: 'waiting',
         lastWaSummary: 'Dijadwalkan kirim WA hari ini 17.00',
       },
-
-      // LUSA
       {
         id: 'apt-15',
         doctorId: 'doc-rina',

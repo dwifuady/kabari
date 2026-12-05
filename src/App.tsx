@@ -77,6 +77,7 @@ export function App() {
               filter={filter}
               onChangeFilter={setFilter}
               reminders={state.settings.reminders}
+              clientLabel={state.settings.clientLabel}
               onOpenSettings={() => setActiveTab('settings')}
             />
 
@@ -108,6 +109,8 @@ export function App() {
                     doctor={doctor}
                     appointments={dayAppointments}
                     alert={alert}
+                    providerLabel={state.settings.providerLabel}
+                    clientLabel={state.settings.clientLabel}
                     onOpenWa={setWaAppointment}
                     onQuickStatus={updateAppointmentStatus}
                     onSimulateConfirm={(id) => simulatePatientReply(id, '1')}
@@ -145,6 +148,8 @@ export function App() {
         defaultDay={selectedDay}
         defaultDoctorId={addSheetDoctorId}
         reminders={state.settings.reminders}
+        providerLabel={state.settings.providerLabel}
+        clientLabel={state.settings.clientLabel}
         onClose={() => setAddSheetOpen(false)}
         onSubmit={addAppointment}
       />

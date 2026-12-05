@@ -37,24 +37,6 @@ interface DoctorUnavailableSheetProps {
   ) => void;
 }
 
-const REASON_OPTIONS: { id: UnavailableReason; title: string; subtitle: string }[] = [
-  {
-    id: 'absent',
-    title: 'Mendadak berhalangan',
-    subtitle: 'Dokter izin / tidak bisa praktik hari ini',
-  },
-  {
-    id: 'delayed_30',
-    title: 'Terlambat 30 menit',
-    subtitle: 'Jadwal mundur, pasien tetap bisa datang',
-  },
-  {
-    id: 'moved_tomorrow',
-    title: 'Pindah ke besok',
-    subtitle: 'Tawarkan jam yang sama untuk besok',
-  },
-];
-
 export function DoctorUnavailableSheet({
   doctor,
   allDoctors,
@@ -83,6 +65,27 @@ export function DoctorUnavailableSheet({
     : [];
 
   const otherDoctor = doctor ? allDoctors.find((d) => d.id !== doctor.id) : undefined;
+  const providerLower = settings.providerLabel.toLowerCase();
+  const clientLower = settings.clientLabel.toLowerCase();
+  const clientCap = clientLower.charAt(0).toUpperCase() + clientLower.slice(1);
+
+  const reasonOptions: { id: UnavailableReason; title: string; subtitle: string }[] = [
+    {
+      id: 'absent',
+      title: 'Mendadak berhalangan',
+      subtitle: `${settings.providerLabel} izin / tidak bisa hadir hari ini`,
+    },
+    {
+      id: 'delayed_30',
+      title: 'Terlambat 30 menit',
+      subtitle: `Jadwal mundur, ${clientLower} tetap bisa datang`,
+    },
+    {
+      id: 'moved_tomorrow',
+      title: 'Pindah ke besok',
+      subtitle: 'Tawarkan jam yang sama untuk besok',
+    },
+  ];
 
   useEffect(() => {
     if (!doctor) return;
@@ -167,10 +170,10 @@ export function DoctorUnavailableSheet({
                 id="unavailable-title"
                 className="truncate text-base font-semibold text-[#1D1D1F] sm:text-lg"
               >
-                Kabari Pasien {doctor.name}
+                Kabari {clientCap} {doctor.name}
               </h2>
               <p className="text-xs text-[#6E6E73]">
-                {getDayTabLabel(dayOffset)} · {affectedAppointments.length} pasien belum diperiksa
+                {getDayTabLabel(dayOffset)} · {affectedAppointments.length} {clientLower} terjadwal
               </p>
             </div>
           </div>
@@ -194,11 +197,11 @@ export function DoctorUnavailableSheet({
                 <CheckCircle2 className="h-7 w-7" />
               </div>
               <h3 className="mt-3 text-lg font-semibold text-[#1D1D1F]">
-                {selectedAppointments.length} pasien berhasil dikabari
+                {selectedAppointments.length} {clientLower} berhasil dikabari
               </h3>
               <p className="mt-1 max-w-sm text-sm text-[#6E6E73]">
-                Tidak ada pasien yang telanjur datang tanpa kabar. Status mereka di jadwal sudah
-                diperbarui otomatis.
+                Tidak ada {clientLower} yang telanjur datang tanpa kabar. Status mereka di jadwal
+                sudah diperbarui otomatis.
               </p>
             </div>
 
@@ -253,11 +256,12 @@ export function DoctorUnavailableSheet({
         ) : (
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
-              {/* Step 1: Situasi */}
               <div className="space-y-2">
-                <span className="text-xs font-medium text-[#6E6E73]">1. Pilih kondisi dokter</span>
+                <span className="text-xs font-medium text-[#6E6E73]">
+                  1. Pilih kondisi {providerLower}
+                </span>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {REASON_OPTIONS.map((option) => {
+                  {reasonOptions.map((option) => {
                     const active = reason === option.id;
                     return (
                       <button
@@ -281,11 +285,10 @@ export function DoctorUnavailableSheet({
                 </div>
               </div>
 
-              {/* Step 2: Tawaran pengganti (khusus berhalangan) */}
               {reason === 'absent' && (
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#6E6E73]">
-                    2. Solusi yang ditawarkan ke pasien
+                    2. Solusi yang ditawarkan ke {clientLower}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     <button
@@ -324,17 +327,17 @@ export function DoctorUnavailableSheet({
                           : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
                       }`}
                     >
-                      Minta pasien pilih jam baru
+                      Minta {clientLower} pilih jam baru
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Step 3: Pasien terdampak */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6E6E73]">
-                    Pasien yang akan dikabari ({selectedIds.length}/{affectedAppointments.length})
+                    {clientCap} yang akan dikabari ({selectedIds.length}/
+                    {affectedAppointments.length})
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -371,11 +374,10 @@ export function DoctorUnavailableSheet({
                 </div>
               </div>
 
-              {/* Preview WA nyata */}
               {previewPatient && (
                 <div className="space-y-1.5">
                   <span className="text-xs font-medium text-[#6E6E73]">
-                    Contoh pesan WA (otomatis menyesuaikan nama &amp; jam tiap pasien)
+                    Contoh pesan WA (otomatis menyesuaikan nama &amp; jam tiap {clientLower})
                   </span>
                   <div className="rounded-2xl bg-[#EFEAE2] p-3">
                     <div className="whitespace-pre-line rounded-2xl rounded-tr-sm bg-[#DCF8C6] p-3 text-xs leading-relaxed text-[#111B21] shadow-xs">
@@ -390,7 +392,6 @@ export function DoctorUnavailableSheet({
               )}
             </div>
 
-            {/* Sticky confirm action */}
             <div className="safe-sheet-bottom flex shrink-0 items-center justify-end gap-2 border-t border-black/[0.06] bg-white px-5 pt-3">
               <button
                 type="button"
@@ -416,7 +417,9 @@ export function DoctorUnavailableSheet({
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Kabari {selectedIds.length} Pasien via WA</span>
+                    <span>
+                      Kabari {selectedIds.length} {clientCap} via WA
+                    </span>
                   </>
                 )}
               </button>

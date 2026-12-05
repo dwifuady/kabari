@@ -12,6 +12,7 @@ interface DaySwitcherProps {
   filter: ScheduleFilter;
   onChangeFilter: (filter: ScheduleFilter) => void;
   reminders: ReminderSettings;
+  clientLabel: string;
   onOpenSettings: () => void;
 }
 
@@ -24,9 +25,11 @@ export function DaySwitcher({
   filter,
   onChangeFilter,
   reminders,
+  clientLabel,
   onOpenSettings,
 }: DaySwitcherProps) {
   const pendingCount = summary.waiting + summary.attention;
+  const clientLower = clientLabel.toLowerCase();
 
   let reminderLine = 'Pengingat WA otomatis nonaktif';
   if (reminders.hMinusOneEnabled && reminders.hMinusTwoHoursEnabled) {
@@ -49,10 +52,12 @@ export function DaySwitcher({
           </h1>
           <p className="mt-1 text-[13px] text-[#6E6E73] sm:text-sm">
             {summary.total === 0 ? (
-              'Belum ada janji pasien.'
+              `Belum ada jadwal ${clientLower}.`
             ) : (
               <>
-                <span className="font-medium text-[#1D1D1F]">{summary.total} pasien</span>
+                <span className="font-medium text-[#1D1D1F]">
+                  {summary.total} {clientLower}
+                </span>
                 {' · '}
                 <span className="text-[#15803D]">
                   {summary.confirmed + summary.completed} terkonfirmasi

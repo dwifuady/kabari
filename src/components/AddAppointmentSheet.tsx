@@ -11,6 +11,8 @@ interface AddAppointmentSheetProps {
   defaultDay: DayOffset;
   defaultDoctorId?: string;
   reminders: ReminderSettings;
+  providerLabel: string;
+  clientLabel: string;
   onClose: () => void;
   onSubmit: (input: AddAppointmentInput) => void;
 }
@@ -24,6 +26,8 @@ export function AddAppointmentSheet({
   defaultDay,
   defaultDoctorId,
   reminders,
+  providerLabel,
+  clientLabel,
   onClose,
   onSubmit,
 }: AddAppointmentSheetProps) {
@@ -63,6 +67,8 @@ export function AddAppointmentSheet({
   if (!open || !activeDoctor) return null;
 
   const canSubmit = patientName.trim().length > 0 && phone.replace(/\D/g, '').length >= 8 && selectedTime;
+  const providerLower = providerLabel.toLowerCase();
+  const clientLower = clientLabel.toLowerCase();
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -115,14 +121,13 @@ export function AddAppointmentSheet({
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
-            {/* 1. Nama Pasien & WA */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="patient-name"
                   className="mb-1.5 block text-xs font-medium text-[#6E6E73]"
                 >
-                  Nama pasien
+                  Nama {clientLower}
                 </label>
                 <input
                   id="patient-name"
@@ -155,10 +160,11 @@ export function AddAppointmentSheet({
               </div>
             </div>
 
-            {/* 2. Hari & Dokter */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#6E6E73]">Pilih hari &amp; dokter</span>
+                <span className="text-xs font-medium text-[#6E6E73]">
+                  Pilih hari &amp; {providerLower}
+                </span>
                 <span className="text-xs text-[#6E6E73]">{formatIndonesianDate(dayOffset)}</span>
               </div>
 
@@ -200,10 +206,9 @@ export function AddAppointmentSheet({
               </div>
             </div>
 
-            {/* 3. Jam kosong */}
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium text-[#6E6E73]">Jam praktik</span>
+                <span className="text-xs font-medium text-[#6E6E73]">Jam sesi</span>
                 <span className="text-[11px] text-[#6E6E73]">
                   {availableSlots.length} slot kosong
                 </span>
@@ -233,7 +238,6 @@ export function AddAppointmentSheet({
               </div>
             </div>
 
-            {/* Progressive disclosure: catatan opsional */}
             <div>
               {!showNote ? (
                 <button
@@ -250,12 +254,12 @@ export function AddAppointmentSheet({
                     htmlFor="patient-note"
                     className="mb-1.5 block text-xs font-medium text-[#6E6E73]"
                   >
-                    Catatan tindakan / keluhan (opsional)
+                    Catatan sesi / kebutuhan (opsional)
                   </label>
                   <input
                     id="patient-note"
                     type="text"
-                    placeholder="Contoh: Scaling rutin, kontrol behel"
+                    placeholder="Contoh: Sesi rutin, konsultasi lanjutan"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3.5 py-2.5 text-base text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white sm:text-sm"
@@ -264,7 +268,6 @@ export function AddAppointmentSheet({
               )}
             </div>
 
-            {/* Smart default status visible */}
             <div className="flex items-start gap-2.5 rounded-2xl bg-[#F0FDF4] px-3.5 py-2.5 text-xs text-[#166534]">
               <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
               <span>

@@ -147,6 +147,9 @@ export function simulatePatientReplyInState(
   now: Date = new Date(),
 ): ClinicState {
   const stamp = formatShortTimeNow(now);
+  const clientCap =
+    state.settings.clientLabel.charAt(0).toUpperCase() +
+    state.settings.clientLabel.slice(1).toLowerCase();
   return {
     ...state,
     appointments: state.appointments.map((item) => {
@@ -155,13 +158,13 @@ export function simulatePatientReplyInState(
         return {
           ...item,
           status: 'confirmed',
-          lastWaSummary: `Pasien balas "1" · Konfirmasi hadir (${stamp})`,
+          lastWaSummary: `${clientCap} balas "1" · Konfirmasi hadir (${stamp})`,
         };
       }
       return {
         ...item,
         status: 'needs_notice',
-        lastWaSummary: `Pasien balas "2" · Minta ubah jadwal (${stamp})`,
+        lastWaSummary: `${clientCap} balas "2" · Minta ubah jadwal (${stamp})`,
       };
     }),
   };
@@ -182,10 +185,11 @@ export function applyDoctorUnavailableBatch(
 ): ClinicState {
   const affectedSet = new Set(input.appointmentIds);
   const stamp = formatShortTimeNow(input.now);
+  const providerLower = state.settings.providerLabel.toLowerCase();
 
   const summaryByReason: Record<UnavailableReason, string> = {
-    absent: `Dikabari WA: dokter berhalangan (${stamp})`,
-    delayed_30: `Dikabari WA: dokter mundur 30 mnt (${stamp})`,
+    absent: `Dikabari WA: ${providerLower} berhalangan (${stamp})`,
+    delayed_30: `Dikabari WA: ${providerLower} mundur 30 mnt (${stamp})`,
     moved_tomorrow: `Dikabari WA: dipindah ke besok (${stamp})`,
   };
 

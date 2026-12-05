@@ -13,6 +13,8 @@ interface SettingsViewProps {
   onResetDemo: () => void;
 }
 
+const ROLE_PRESETS = ['Dokter', 'Terapis', 'Ahli Gizi', 'Fisioterapis', 'Dokter Hewan', 'Praktisi'];
+
 export function SettingsView({
   settings,
   doctors,
@@ -39,6 +41,7 @@ export function SettingsView({
   const handleCopyCustomDemoLink = async () => {
     const url = new URL(window.location.href);
     url.searchParams.set('klinik', settings.clinicName.trim() || 'Klinik Gigi Senyum Sehat');
+    url.searchParams.set('role', settings.providerLabel.trim() || 'Dokter');
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopiedLink(true);
@@ -55,6 +58,9 @@ export function SettingsView({
     setNewDocName('');
     setNewDocSpec('');
   };
+
+  const providerLower = settings.providerLabel.toLowerCase();
+  const clientLower = settings.clientLabel.toLowerCase();
 
   return (
     <div className="animate-fade-in space-y-5 pb-28 sm:space-y-6 sm:pb-12">
@@ -79,11 +85,11 @@ export function SettingsView({
         </span>
       </div>
 
-      {/* 1. Identitas Klinik */}
+      {/* 1. Identitas Layanan */}
       <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
-        <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Identitas Klinik</h2>
+        <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Identitas Klinik / Praktik</h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
-          Nama ini muncul otomatis di layar jadwal dan di setiap pesan WhatsApp pasien.
+          Nama dan sebutan praktisi otomatis menyesuaikan seluruh tombol dan pesan WhatsApp.
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -92,7 +98,7 @@ export function SettingsView({
               htmlFor="clinic-name"
               className="mb-1.5 block text-xs font-medium text-[#6E6E73]"
             >
-              Nama klinik
+              Nama klinik / tempat praktik
             </label>
             <input
               id="clinic-name"
@@ -108,7 +114,7 @@ export function SettingsView({
               htmlFor="clinic-wa"
               className="mb-1.5 block text-xs font-medium text-[#6E6E73]"
             >
-              Nomor WhatsApp admin klinik
+              Nomor WhatsApp admin
             </label>
             <input
               id="clinic-wa"
@@ -121,9 +127,32 @@ export function SettingsView({
           </div>
         </div>
 
+        <div className="mt-4 space-y-2">
+          <span className="block text-xs font-medium text-[#6E6E73]">Sebutan praktisi</span>
+          <div className="flex flex-wrap gap-1.5">
+            {ROLE_PRESETS.map((role) => {
+              const active = settings.providerLabel === role;
+              return (
+                <button
+                  key={role}
+                  type="button"
+                  onClick={() => onUpdateSettings({ providerLabel: role })}
+                  className={`min-h-[36px] rounded-xl border px-3 py-1 text-xs font-medium transition sm:min-h-0 ${
+                    active
+                      ? 'border-[#0A7EA4] bg-[#0A7EA4] text-white'
+                      : 'border-black/[0.08] bg-[#FAFAFC] text-[#1D1D1F] hover:bg-[#F2F2F7]'
+                  }`}
+                >
+                  {role}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="mt-4 flex flex-col gap-2.5 rounded-xl bg-[#F5F5F7] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs text-[#6E6E73]">
-            Mau tunjukkan demo dengan nama klinik tertentu? Salin link khususnya.
+            Mau tunjukkan demo dengan nama tempat ini? Salin link khususnya.
           </span>
           <button
             type="button"
@@ -149,7 +178,7 @@ export function SettingsView({
       <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Pengingat WhatsApp Otomatis</h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
-          Berlaku otomatis untuk setiap janji baru agar pasien tidak lupa datang.
+          Berlaku otomatis untuk setiap janji baru agar {clientLower} tidak lupa datang.
         </p>
 
         <div className="mt-4 divide-y divide-black/[0.05]">
@@ -157,7 +186,7 @@ export function SettingsView({
             <div>
               <div className="text-sm font-medium text-[#1D1D1F]">Pengingat H-1 (sehari sebelum)</div>
               <p className="text-xs text-[#6E6E73]">
-                Memberi waktu pasien konfirmasi atau ubah jadwal lebih awal.
+                Memberi waktu {clientLower} konfirmasi atau ubah jadwal lebih awal.
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
@@ -276,7 +305,7 @@ export function SettingsView({
 
           <p className="text-[11px] text-[#6E6E73]">
             Otomatis terisi: <code>{'{nama}'}</code>, <code>{'{klinik}'}</code>,{' '}
-            <code>{'{dokter}'}</code>, <code>{'{hari}'}</code>, <code>{'{jam}'}</code>
+            <code>{'{praktisi}'}</code>, <code>{'{hari}'}</code>, <code>{'{jam}'}</code>
           </p>
 
           <div className="rounded-2xl bg-[#EFEAE2] p-3">
@@ -287,11 +316,13 @@ export function SettingsView({
         </div>
       </section>
 
-      {/* 3. Daftar Dokter */}
+      {/* 3. Daftar Praktisi */}
       <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
-        <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Daftar Dokter</h2>
+        <h2 className="text-[15px] font-semibold text-[#1D1D1F]">
+          Daftar {settings.providerLabel}
+        </h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
-          Jadwal harian dikelompokkan berdasarkan daftar dokter di bawah ini.
+          Jadwal harian dikelompokkan berdasarkan daftar {providerLower} di bawah ini.
         </p>
 
         <ul className="mt-4 divide-y divide-black/[0.05]">
@@ -321,14 +352,14 @@ export function SettingsView({
         >
           <input
             type="text"
-            placeholder="Nama dokter (mis. drg. Sari)"
+            placeholder={`Nama ${providerLower}`}
             value={newDocName}
             onChange={(e) => setNewDocName(e.target.value)}
             className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2.5 text-base text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white sm:py-2 sm:text-xs"
           />
           <input
             type="text"
-            placeholder="Bidang (opsional)"
+            placeholder="Bidang / layanan (opsional)"
             value={newDocSpec}
             onChange={(e) => setNewDocSpec(e.target.value)}
             className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2.5 text-base text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white sm:py-2 sm:text-xs"
@@ -350,7 +381,7 @@ export function SettingsView({
           <div>
             <h2 className="text-sm font-semibold text-[#1D1D1F]">Reset Data Demo</h2>
             <p className="text-xs text-[#6E6E73]">
-              Kembalikan contoh jadwal pasien ke kondisi awal untuk sesi demo berikutnya.
+              Kembalikan contoh jadwal {clientLower} ke kondisi awal untuk sesi demo berikutnya.
             </p>
           </div>
 

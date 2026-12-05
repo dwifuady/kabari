@@ -15,6 +15,8 @@ interface DoctorScheduleCardProps {
   doctor: Doctor;
   appointments: Appointment[];
   alert?: DoctorDayAlert;
+  providerLabel: string;
+  clientLabel: string;
   onOpenWa: (appointment: Appointment) => void;
   onQuickStatus: (appointmentId: string, status: AppointmentStatus) => void;
   onSimulateConfirm: (appointmentId: string) => void;
@@ -63,6 +65,8 @@ export function DoctorScheduleCard({
   doctor,
   appointments,
   alert,
+  providerLabel,
+  clientLabel,
   onOpenWa,
   onQuickStatus,
   onSimulateConfirm,
@@ -72,6 +76,8 @@ export function DoctorScheduleCard({
 }: DoctorScheduleCardProps) {
   const sorted = sortAppointmentsByTime(appointments).filter((item) => item.status !== 'cancelled');
   const activeToNotify = sorted.filter((item) => item.status !== 'completed');
+  const clientLower = clientLabel.toLowerCase();
+  const providerLower = providerLabel.toLowerCase();
 
   return (
     <article className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
@@ -82,7 +88,7 @@ export function DoctorScheduleCard({
               {doctor.name}
             </h2>
             <span className="shrink-0 rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[11px] font-medium text-[#6E6E73]">
-              {sorted.length} pasien
+              {sorted.length} {clientLower}
             </span>
           </div>
           <p className="text-xs text-[#6E6E73]">{doctor.specialty}</p>
@@ -105,7 +111,7 @@ export function DoctorScheduleCard({
               className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#F59E0B]/30 bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] transition hover:bg-[#FEF3C7] active:scale-[0.98] sm:min-h-0 sm:flex-initial"
             >
               <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#D97706]" />
-              <span>Dokter berhalangan</span>
+              <span>{providerLabel} berhalangan</span>
             </button>
           )}
         </div>
@@ -116,7 +122,10 @@ export function DoctorScheduleCard({
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
             <span>
-              <strong>{alert.notifiedCount} pasien</strong> sudah dikabari via WA ({alert.createdAt}).
+              <strong>
+                {alert.notifiedCount} {clientLower}
+              </strong>{' '}
+              sudah dikabari via WA ({alert.createdAt}).
             </span>
           </div>
           <button
@@ -132,7 +141,9 @@ export function DoctorScheduleCard({
 
       {sorted.length === 0 ? (
         <div className="flex items-center justify-between px-4 py-5 text-sm text-[#6E6E73] sm:px-5">
-          <span>Belum ada jadwal pasien untuk dokter ini.</span>
+          <span>
+            Belum ada jadwal {clientLower} untuk {providerLower} ini.
+          </span>
           <button
             type="button"
             onClick={() => onQuickAddForDoctor(doctor.id)}
@@ -202,13 +213,12 @@ export function DoctorScheduleCard({
                   </div>
                 </div>
 
-                {/* Action buttons: full-width clean thumb row on mobile, compact right-aligned on desktop */}
                 <div className="flex items-center gap-2 sm:shrink-0">
                   {appointment.status === 'waiting' && (
                     <button
                       type="button"
                       onClick={() => onSimulateConfirm(appointment.id)}
-                      title="Simulasikan pasien membalas 1 (Hadir) di WhatsApp"
+                      title={`Simulasikan ${clientLower} membalas 1 (Hadir) di WhatsApp`}
                       className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#16A34A]/25 bg-[#F0FDF4] px-3 py-1.5 text-xs font-medium text-[#15803D] transition hover:bg-[#DCFCE7] active:scale-[0.98] sm:min-h-0 sm:flex-initial"
                     >
                       <Sparkles className="h-3.5 w-3.5 shrink-0" />

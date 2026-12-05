@@ -50,6 +50,10 @@ export interface ReminderSettings {
 export interface ClinicSettings {
   clinicName: string;
   clinicWhatsapp: string;
+  /** Flexible label for the practitioner, e.g. "Dokter", "Terapis", "Ahli Gizi", "Fisioterapis" */
+  providerLabel: string;
+  /** Flexible label for the attendee, e.g. "pasien", "klien" */
+  clientLabel: string;
   reminders: ReminderSettings;
 }
 

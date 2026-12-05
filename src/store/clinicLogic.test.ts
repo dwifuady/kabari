@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildStateFromPreset, CLINIC_PRESETS } from '../data/presets';
 import { createSeedState } from '../data/seed';
 import {
   addAppointmentToState,
@@ -70,5 +71,25 @@ describe('clinicLogic', () => {
     }
     expect(next.doctorAlerts).toHaveLength(1);
     expect(next.doctorAlerts[0].notifiedCount).toBe(4);
+  });
+
+  it('builds valid tailored demo states for all 10 Cilangkap/Depok clinic presets', () => {
+    const slugs = Object.keys(CLINIC_PRESETS);
+    expect(slugs).toHaveLength(10);
+
+    for (const slug of slugs) {
+      const state = buildStateFromPreset(CLINIC_PRESETS[slug]);
+      expect(state.doctors.length).toBeGreaterThanOrEqual(2);
+      expect(state.appointments.length).toBeGreaterThanOrEqual(7);
+      expect(state.settings.providerLabel.length).toBeGreaterThan(0);
+    }
+
+    const familyKids = buildStateFromPreset(CLINIC_PRESETS['family-kids']);
+    expect(familyKids.settings.providerLabel).toBe('Terapis');
+
+    const nutripaf = buildStateFromPreset(CLINIC_PRESETS['nutripaf']);
+    expect(nutripaf.settings.providerLabel).toBe('Ahli Gizi');
+    expect(nutripaf.settings.clientLabel).toBe('klien');
+    expect(nutripaf.doctors[0].name).toContain('Pafitri');
   });
 });

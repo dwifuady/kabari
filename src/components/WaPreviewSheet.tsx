@@ -44,6 +44,8 @@ export function WaPreviewSheet({
   if (!appointment || !doctor) return null;
 
   const waUrl = buildWaDeepLink(appointment.phone, messageText);
+  const clientLower = settings.clientLabel.toLowerCase();
+  const clientCap = clientLower.charAt(0).toUpperCase() + clientLower.slice(1);
 
   return (
     <div
@@ -81,7 +83,6 @@ export function WaPreviewSheet({
         </div>
 
         <div className="safe-sheet-bottom flex-1 space-y-4 overflow-y-auto px-5 py-5">
-          {/* WhatsApp bubble preview & editable */}
           <div className="rounded-2xl bg-[#EFEAE2] p-3.5">
             <div className="rounded-2xl rounded-tr-sm bg-[#DCF8C6] p-3 shadow-xs">
               <textarea
@@ -98,7 +99,6 @@ export function WaPreviewSheet({
             </div>
           </div>
 
-          {/* Primary actions */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button
               type="button"
@@ -124,11 +124,10 @@ export function WaPreviewSheet({
             </a>
           </div>
 
-          {/* Interactive demo simulator */}
           <div className="rounded-2xl border border-black/[0.06] bg-[#FAFAFC] p-3.5">
             <div className="flex items-center gap-1.5 text-xs font-medium text-[#1D1D1F]">
               <Sparkles className="h-3.5 w-3.5 text-[#0A7EA4]" />
-              <span>Coba lihat saat pasien membalas di WhatsApp:</span>
+              <span>Coba lihat saat {clientLower} membalas di WhatsApp:</span>
             </div>
             <p className="mt-0.5 text-xs text-[#6E6E73]">
               Status di layar jadwal otomatis berubah tanpa admin perlu catat ulang.
@@ -142,7 +141,7 @@ export function WaPreviewSheet({
                 }}
                 className="min-h-[40px] rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] px-3 py-1.5 text-xs font-medium text-[#166534] transition hover:bg-[#DCFCE7] sm:min-h-0"
               >
-                Pasien balas "1" (Hadir)
+                {clientCap} balas &quot;1&quot; (Hadir)
               </button>
               <button
                 type="button"
@@ -152,12 +151,11 @@ export function WaPreviewSheet({
                 }}
                 className="min-h-[40px] rounded-xl border border-[#F59E0B]/35 bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] transition hover:bg-[#FEF3C7] sm:min-h-0"
               >
-                Pasien balas "2" (Minta ubah jadwal)
+                {clientCap} balas &quot;2&quot; (Minta ubah jadwal)
               </button>
             </div>
           </div>
 
-          {/* Quiet destructive action at bottom */}
           <div className="border-t border-black/[0.06] pt-3">
             {!confirmCancel ? (
               <button
@@ -166,7 +164,7 @@ export function WaPreviewSheet({
                 className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-medium text-[#DC2626] opacity-85 transition hover:opacity-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                <span>Batalkan janji pasien ini</span>
+                <span>Batalkan janji {clientLower} ini</span>
               </button>
             ) : (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FEF2F2] px-3.5 py-2.5">

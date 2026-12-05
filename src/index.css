@@ -6,12 +6,27 @@
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   button:not(:disabled),
   a[href] {
     cursor: pointer;
+    touch-action: manipulation;
   }
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-sheet-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 @keyframes fadeIn {

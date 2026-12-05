@@ -3,6 +3,7 @@ import { AddAppointmentSheet } from './components/AddAppointmentSheet';
 import { DaySwitcher, type ScheduleFilter } from './components/DaySwitcher';
 import { DoctorScheduleCard } from './components/DoctorScheduleCard';
 import { DoctorUnavailableSheet } from './components/DoctorUnavailableSheet';
+import { MobileBottomBar } from './components/MobileBottomBar';
 import { SettingsView } from './components/SettingsView';
 import { TopBar, type AppTab } from './components/TopBar';
 import { UndoToast } from './components/UndoToast';
@@ -63,9 +64,9 @@ export function App() {
         onAddAppointment={() => handleOpenAdd()}
       />
 
-      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-8">
         {activeTab === 'schedule' ? (
-          <div className="animate-fade-in space-y-6 pb-16">
+          <div className="animate-fade-in space-y-5 pb-28 sm:space-y-6 sm:pb-16">
             <DaySwitcher
               selectedDay={selectedDay}
               onSelectDay={(day) => {
@@ -130,6 +131,12 @@ export function App() {
           />
         )}
       </main>
+
+      <MobileBottomBar
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
+        onAddAppointment={() => handleOpenAdd()}
+      />
 
       <AddAppointmentSheet
         open={addSheetOpen}

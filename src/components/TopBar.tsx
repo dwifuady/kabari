@@ -16,13 +16,13 @@ export function TopBar({
   onAddAppointment,
 }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/88 backdrop-blur-xl">
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={() => onChangeTab('schedule')}
-            className="flex items-center gap-2.5 text-left focus:outline-none"
+            className="flex min-w-0 items-center gap-2.5 text-left focus:outline-none"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0A7EA4] text-white shadow-xs">
               <CalendarCheck2 className="h-5 w-5" strokeWidth={2.2} />
@@ -32,7 +32,7 @@ export function TopBar({
                 <span className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
                   Temu
                 </span>
-                <span className="hidden rounded-full bg-[#0A7EA4]/10 px-2 py-0.5 text-[11px] font-medium text-[#0A7EA4] sm:inline-block">
+                <span className="rounded-full bg-[#0A7EA4]/10 px-2 py-0.5 text-[11px] font-medium text-[#0A7EA4]">
                   Demo Klinik
                 </span>
               </div>
@@ -41,7 +41,8 @@ export function TopBar({
           </button>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Desktop navigation & primary CTA (mobile uses thumb-zone MobileBottomBar) */}
+        <div className="hidden items-center gap-3 sm:flex">
           <nav
             aria-label="Navigasi utama"
             className="flex items-center rounded-xl bg-[#F2F2F7] p-1"
@@ -49,7 +50,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeTab('schedule')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all sm:text-[13px] ${
+              className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all ${
                 activeTab === 'schedule'
                   ? 'bg-white text-[#1D1D1F] shadow-xs'
                   : 'text-[#6E6E73] hover:text-[#1D1D1F]'
@@ -60,7 +61,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeTab('settings')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all sm:text-[13px] ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all ${
                 activeTab === 'settings'
                   ? 'bg-white text-[#1D1D1F] shadow-xs'
                   : 'text-[#6E6E73] hover:text-[#1D1D1F]'
@@ -75,11 +76,10 @@ export function TopBar({
             <button
               type="button"
               onClick={onAddAppointment}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A7EA4] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#08698A] active:scale-[0.98] sm:px-4 sm:text-[13px]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A7EA4] px-4 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#08698A] active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" strokeWidth={2.4} />
-              <span className="hidden sm:inline">Janji Baru</span>
-              <span className="sm:hidden">Janji</span>
+              <span>Janji Baru</span>
             </button>
           )}
         </div>

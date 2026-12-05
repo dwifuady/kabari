@@ -57,20 +57,20 @@ export function SettingsView({
   };
 
   return (
-    <div className="animate-fade-in space-y-6 pb-12">
+    <div className="animate-fade-in space-y-5 pb-28 sm:space-y-6 sm:pb-12">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1D1D1F] sm:text-[28px]">
+          <h1 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F] sm:text-[28px]">
             Pengaturan
           </h1>
-          <p className="mt-1 text-sm text-[#6E6E73]">
+          <p className="mt-1 text-[13px] text-[#6E6E73] sm:text-sm">
             Perubahan langsung tersimpan otomatis tanpa perlu tombol simpan.
           </p>
         </div>
 
         <span
           aria-live="polite"
-          className={`inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-medium text-[#166534] transition-opacity duration-200 ${
+          className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-medium text-[#166534] transition-opacity duration-200 ${
             savedNotice ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -80,7 +80,7 @@ export function SettingsView({
       </div>
 
       {/* 1. Identitas Klinik */}
-      <section className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Identitas Klinik</h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
           Nama ini muncul otomatis di layar jadwal dan di setiap pesan WhatsApp pasien.
@@ -99,7 +99,7 @@ export function SettingsView({
               type="text"
               value={settings.clinicName}
               onChange={(e) => onUpdateSettings({ clinicName: e.target.value })}
-              className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3.5 py-2.5 text-sm text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white"
+              className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3.5 py-2.5 text-base text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white sm:text-sm"
             />
           </div>
 
@@ -113,21 +113,22 @@ export function SettingsView({
             <input
               id="clinic-wa"
               type="tel"
+              inputMode="tel"
               value={settings.clinicWhatsapp}
               onChange={(e) => onUpdateSettings({ clinicWhatsapp: e.target.value })}
-              className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3.5 py-2.5 text-sm tabular-nums text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white"
+              className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3.5 py-2.5 text-base tabular-nums text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white sm:text-sm"
             />
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
+        <div className="mt-4 flex flex-col gap-2.5 rounded-xl bg-[#F5F5F7] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs text-[#6E6E73]">
             Mau tunjukkan demo dengan nama klinik tertentu? Salin link khususnya.
           </span>
           <button
             type="button"
             onClick={handleCopyCustomDemoLink}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-[#1D1D1F] shadow-xs transition hover:bg-[#FAFAFC]"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-[#1D1D1F] shadow-xs transition hover:bg-[#FAFAFC] sm:min-h-0"
           >
             {copiedLink ? (
               <>
@@ -145,7 +146,7 @@ export function SettingsView({
       </section>
 
       {/* 2. Pengingat WhatsApp Otomatis */}
-      <section className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Pengingat WhatsApp Otomatis</h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
           Berlaku otomatis untuk setiap janji baru agar pasien tidak lupa datang.
@@ -159,7 +160,7 @@ export function SettingsView({
                 Memberi waktu pasien konfirmasi atau ubah jadwal lebih awal.
               </p>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2.5">
               {settings.reminders.hMinusOneEnabled && (
                 <select
                   aria-label="Jam kirim pengingat H-1"
@@ -172,7 +173,7 @@ export function SettingsView({
                       },
                     })
                   }
-                  className="rounded-lg border border-black/[0.1] bg-[#FAFAFC] px-2.5 py-1 text-xs font-medium text-[#1D1D1F]"
+                  className="min-h-[36px] rounded-lg border border-black/[0.1] bg-[#FAFAFC] px-2.5 py-1 text-xs font-medium text-[#1D1D1F]"
                 >
                   <option value="16:00">16:00</option>
                   <option value="17:00">17:00</option>
@@ -192,12 +193,12 @@ export function SettingsView({
                     },
                   })
                 }
-                className={`relative h-6 w-11 rounded-full transition-colors ${
+                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
                   settings.reminders.hMinusOneEnabled ? 'bg-[#16A34A]' : 'bg-[#D1D1D6]'
                 }`}
               >
                 <span
-                  className={`block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                  className={`block h-6 w-6 rounded-full bg-white shadow-xs transition-transform ${
                     settings.reminders.hMinusOneEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
                   }`}
                 />
@@ -224,12 +225,12 @@ export function SettingsView({
                   },
                 })
               }
-              className={`relative h-6 w-11 rounded-full transition-colors ${
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
                 settings.reminders.hMinusTwoHoursEnabled ? 'bg-[#16A34A]' : 'bg-[#D1D1D6]'
               }`}
             >
               <span
-                className={`block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                className={`block h-6 w-6 rounded-full bg-white shadow-xs transition-transform ${
                   settings.reminders.hMinusTwoHoursEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
                 }`}
               />
@@ -270,7 +271,7 @@ export function SettingsView({
                 },
               })
             }
-            className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] p-3 text-xs leading-relaxed text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white"
+            className="w-full rounded-xl border border-black/[0.1] bg-[#FAFAFC] p-3 text-base leading-relaxed text-[#1D1D1F] outline-none transition focus:border-[#0A7EA4] focus:bg-white sm:text-xs"
           />
 
           <p className="text-[11px] text-[#6E6E73]">
@@ -287,7 +288,7 @@ export function SettingsView({
       </section>
 
       {/* 3. Daftar Dokter */}
-      <section className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <h2 className="text-[15px] font-semibold text-[#1D1D1F]">Daftar Dokter</h2>
         <p className="mt-0.5 text-xs text-[#6E6E73]">
           Jadwal harian dikelompokkan berdasarkan daftar dokter di bawah ini.
@@ -305,7 +306,7 @@ export function SettingsView({
                   type="button"
                   onClick={() => onRemoveDoctor(doctor.id)}
                   aria-label={`Hapus ${doctor.name}`}
-                  className="rounded-lg p-1.5 text-[#8E8E93] transition hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#8E8E93] transition hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -323,19 +324,19 @@ export function SettingsView({
             placeholder="Nama dokter (mis. drg. Sari)"
             value={newDocName}
             onChange={(e) => setNewDocName(e.target.value)}
-            className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white"
+            className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2.5 text-base text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white sm:py-2 sm:text-xs"
           />
           <input
             type="text"
             placeholder="Bidang (opsional)"
             value={newDocSpec}
             onChange={(e) => setNewDocSpec(e.target.value)}
-            className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white"
+            className="rounded-xl border border-black/[0.1] bg-[#FAFAFC] px-3 py-2.5 text-base text-[#1D1D1F] outline-none focus:border-[#0A7EA4] focus:bg-white sm:py-2 sm:text-xs"
           />
           <button
             type="submit"
             disabled={!newDocName.trim()}
-            className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#1D1D1F] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-black disabled:opacity-40"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-[#1D1D1F] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-black disabled:opacity-40 sm:min-h-0"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah</span>
@@ -343,8 +344,8 @@ export function SettingsView({
         </form>
       </section>
 
-      {/* 4. Reset Demo Data — quiet destructive section at the bottom */}
-      <section className="rounded-2xl border border-black/[0.06] bg-white p-5">
+      {/* 4. Reset Demo Data */}
+      <section className="rounded-2xl border border-black/[0.06] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-[#1D1D1F]">Reset Data Demo</h2>
@@ -357,7 +358,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEF2F2] px-3.5 py-2 text-xs font-semibold text-[#DC2626] transition hover:bg-[#FEE2E2]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEF2F2] px-3.5 py-2 text-xs font-semibold text-[#DC2626] transition hover:bg-[#FEE2E2] sm:min-h-0"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset Demo</span>
@@ -367,7 +368,7 @@ export function SettingsView({
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="rounded-xl px-3 py-1.5 text-xs font-medium text-[#6E6E73] hover:bg-[#F2F2F7]"
+                className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-medium text-[#6E6E73] hover:bg-[#F2F2F7]"
               >
                 Batal
               </button>
@@ -377,7 +378,7 @@ export function SettingsView({
                   onResetDemo();
                   setConfirmReset(false);
                 }}
-                className="rounded-xl bg-[#DC2626] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#B91C1C]"
+                className="min-h-[38px] rounded-xl bg-[#DC2626] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#B91C1C]"
               >
                 Ya, Reset Sekarang
               </button>

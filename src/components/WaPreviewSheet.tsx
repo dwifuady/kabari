@@ -54,15 +54,19 @@ export function WaPreviewSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="wa-preview-title"
-        className="animate-slide-up w-full max-w-lg overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="animate-slide-up flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[88dvh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-4">
-          <div>
-            <h2 id="wa-preview-title" className="text-lg font-semibold text-[#1D1D1F]">
+        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-black/15" />
+        </div>
+
+        <div className="flex shrink-0 items-center justify-between border-b border-black/[0.06] px-5 py-3.5 sm:py-4">
+          <div className="min-w-0 pr-2">
+            <h2 id="wa-preview-title" className="truncate text-lg font-semibold text-[#1D1D1F]">
               Kirim WA ke {appointment.patientName}
             </h2>
-            <p className="text-xs text-[#6E6E73]">
+            <p className="truncate text-xs text-[#6E6E73]">
               {doctor.name} · {formatIndonesianDate(appointment.dayOffset)} pukul {appointment.time}
             </p>
           </div>
@@ -70,13 +74,13 @@ export function WaPreviewSheet({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F2F2F7] text-[#6E6E73] transition hover:bg-[#E5E5EA]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F2F7] text-[#6E6E73] transition hover:bg-[#E5E5EA]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="max-h-[82vh] space-y-4 overflow-y-auto px-5 py-5">
+        <div className="safe-sheet-bottom flex-1 space-y-4 overflow-y-auto px-5 py-5">
           {/* WhatsApp bubble preview & editable */}
           <div className="rounded-2xl bg-[#EFEAE2] p-3.5">
             <div className="rounded-2xl rounded-tr-sm bg-[#DCF8C6] p-3 shadow-xs">
@@ -85,7 +89,7 @@ export function WaPreviewSheet({
                 rows={6}
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
-                className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-[#111B21] outline-none"
+                className="w-full resize-none bg-transparent text-base leading-relaxed text-[#111B21] outline-none sm:text-[13px]"
               />
               <div className="mt-1 flex items-center justify-end gap-1 text-[11px] text-[#54656F]">
                 <span>Siap dikirim ke {appointment.phone}</span>
@@ -102,7 +106,7 @@ export function WaPreviewSheet({
                 onSendSimulated(appointment.id);
                 onClose();
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803D]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803D] active:scale-[0.98]"
             >
               <Send className="h-4 w-4" />
               <span>Kirim Otomatis (Demo)</span>
@@ -113,7 +117,7 @@ export function WaPreviewSheet({
               target="_blank"
               rel="noreferrer"
               onClick={() => onSendSimulated(appointment.id)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.1] bg-white px-4 py-2.5 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-black/[0.1] bg-white px-4 py-2.5 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
             >
               <ExternalLink className="h-4 w-4 text-[#16A34A]" />
               <span>Buka di WhatsApp</span>
@@ -129,14 +133,14 @@ export function WaPreviewSheet({
             <p className="mt-0.5 text-xs text-[#6E6E73]">
               Status di layar jadwal otomatis berubah tanpa admin perlu catat ulang.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => {
                   onSimulateReply(appointment.id, '1');
                   onClose();
                 }}
-                className="rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] px-3 py-1.5 text-xs font-medium text-[#166534] transition hover:bg-[#DCFCE7]"
+                className="min-h-[40px] rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] px-3 py-1.5 text-xs font-medium text-[#166534] transition hover:bg-[#DCFCE7] sm:min-h-0"
               >
                 Pasien balas "1" (Hadir)
               </button>
@@ -146,7 +150,7 @@ export function WaPreviewSheet({
                   onSimulateReply(appointment.id, '2');
                   onClose();
                 }}
-                className="rounded-xl border border-[#F59E0B]/35 bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] transition hover:bg-[#FEF3C7]"
+                className="min-h-[40px] rounded-xl border border-[#F59E0B]/35 bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] transition hover:bg-[#FEF3C7] sm:min-h-0"
               >
                 Pasien balas "2" (Minta ubah jadwal)
               </button>
@@ -159,13 +163,13 @@ export function WaPreviewSheet({
               <button
                 type="button"
                 onClick={() => setConfirmCancel(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DC2626] opacity-80 transition hover:opacity-100"
+                className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-medium text-[#DC2626] opacity-85 transition hover:opacity-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Batalkan janji pasien ini</span>
               </button>
             ) : (
-              <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FEF2F2] px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FEF2F2] px-3.5 py-2.5">
                 <span className="text-xs text-[#991B1B]">
                   Hapus janji {appointment.patientName} dari jadwal?
                 </span>
@@ -173,7 +177,7 @@ export function WaPreviewSheet({
                   <button
                     type="button"
                     onClick={() => setConfirmCancel(false)}
-                    className="rounded-lg px-2.5 py-1 text-xs font-medium text-[#6E6E73] hover:bg-white"
+                    className="min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-medium text-[#6E6E73] hover:bg-white"
                   >
                     Tidak
                   </button>
@@ -183,7 +187,7 @@ export function WaPreviewSheet({
                       onCancelAppointment(appointment.id);
                       onClose();
                     }}
-                    className="rounded-lg bg-[#DC2626] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B91C1C]"
+                    className="min-h-[36px] rounded-lg bg-[#DC2626] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B91C1C]"
                   >
                     Ya, Batalkan
                   </button>

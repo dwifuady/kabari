@@ -119,11 +119,11 @@ export const SceneHook: React.FC = () => {
             padding: isPortrait ? "34px 36px" : "32px 34px",
             border: "2px solid rgba(0, 0, 0, 0.06)",
             boxShadow: "0 18px 45px rgba(15, 23, 42, 0.06)",
-            opacity: interpolate(frame, [20, 34], [0, 1], {
+            opacity: interpolate(frame, [24, 42], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: interpolate(frame, [20, 38], ["0px 44px", "0px 0px"], {
+            translate: interpolate(frame, [24, 48], ["0px 44px", "0px 0px"], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.spring({ damping: 200 }),
@@ -161,11 +161,11 @@ export const SceneHook: React.FC = () => {
             padding: isPortrait ? "34px 36px" : "32px 34px",
             border: "2px solid rgba(0, 0, 0, 0.06)",
             boxShadow: "0 18px 45px rgba(15, 23, 42, 0.06)",
-            opacity: interpolate(frame, [32, 46], [0, 1], {
+            opacity: interpolate(frame, [52, 70], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: interpolate(frame, [32, 50], ["0px 44px", "0px 0px"], {
+            translate: interpolate(frame, [52, 76], ["0px 44px", "0px 0px"], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.spring({ damping: 200 }),
@@ -203,11 +203,11 @@ export const SceneHook: React.FC = () => {
             padding: isPortrait ? "34px 36px" : "32px 34px",
             border: "2px solid rgba(0, 0, 0, 0.06)",
             boxShadow: "0 18px 45px rgba(15, 23, 42, 0.06)",
-            opacity: interpolate(frame, [44, 58], [0, 1], {
+            opacity: interpolate(frame, [80, 98], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: interpolate(frame, [44, 62], ["0px 44px", "0px 0px"], {
+            translate: interpolate(frame, [80, 104], ["0px 44px", "0px 0px"], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.spring({ damping: 200 }),

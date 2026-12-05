@@ -18,7 +18,7 @@ export const SceneWaAuto: React.FC<Props> = ({ clinicName }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const isPortrait = height > width;
-  const isConfirmed = frame >= 68;
+  const isConfirmed = frame >= 118;
 
   return (
     <AbsoluteFill
@@ -203,11 +203,11 @@ export const SceneWaAuto: React.FC<Props> = ({ clinicName }) => {
               borderRadius: "6px 26px 26px 26px",
               padding: "20px 30px",
               boxShadow: "0 6px 18px rgba(0,0,0,0.08)",
-              opacity: interpolate(frame, [44, 54], [0, 1], {
+              opacity: interpolate(frame, [84, 98], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               }),
-              scale: interpolate(frame, [44, 60], [0.78, 1], {
+              scale: interpolate(frame, [84, 104], [0.78, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
                 easing: Easing.spring({ damping: 140 }),
@@ -245,7 +245,7 @@ export const SceneWaAuto: React.FC<Props> = ({ clinicName }) => {
             alignItems: "center",
             justifyContent: "space-between",
             gap: 20,
-            scale: interpolate(frame, [66, 76, 86], [1, 1.04, 1], {
+            scale: interpolate(frame, [116, 128, 140], [1, 1.04, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               output: "perceptual-scale",

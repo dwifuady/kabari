@@ -8,7 +8,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="KabariPromo-Portrait"
         component={KabariPromoVideo}
-        durationInFrames={540}
+        durationInFrames={960}
         fps={30}
         width={1080}
         height={1920}
@@ -20,7 +20,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="KabariPromo-Landscape"
         component={KabariPromoVideo}
-        durationInFrames={540}
+        durationInFrames={960}
         fps={30}
         width={1920}
         height={1080}

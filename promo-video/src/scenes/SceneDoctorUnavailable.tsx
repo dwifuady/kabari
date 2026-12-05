@@ -11,17 +11,17 @@ import { FONT_FAMILY } from "../fonts";
 import { AlertTriangleIcon, CheckCircleIcon } from "../components/BrandIcon";
 
 const PATIENTS = [
-  { name: "Budi Santoso", time: "10:00", doneAt: 42 },
-  { name: "Ayu Lestari", time: "11:00", doneAt: 54 },
-  { name: "Dimas Pratama", time: "13:30", doneAt: 66 },
-  { name: "Nadia Kusuma", time: "15:00", doneAt: 78 },
+  { name: "Budi Santoso", time: "10:00", doneAt: 86 },
+  { name: "Ayu Lestari", time: "11:00", doneAt: 104 },
+  { name: "Dimas Pratama", time: "13:30", doneAt: 122 },
+  { name: "Nadia Kusuma", time: "15:00", doneAt: 140 },
 ];
 
 export const SceneDoctorUnavailable: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const isPortrait = height > width;
-  const allDone = frame >= 82;
+  const allDone = frame >= 150;
 
   return (
     <AbsoluteFill
@@ -255,7 +255,7 @@ export const SceneDoctorUnavailable: React.FC = () => {
             alignItems: "center",
             justifyContent: "center",
             gap: 14,
-            scale: interpolate(frame, [28, 34, 40], [1, 0.95, 1], {
+            scale: interpolate(frame, [66, 74, 82], [1, 0.95, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               output: "perceptual-scale",
@@ -266,7 +266,7 @@ export const SceneDoctorUnavailable: React.FC = () => {
           <span>
             {allDone
               ? "4 pasien berhasil dikabari via WA!"
-              : frame >= 34
+              : frame >= 74
                 ? "Mengirim pengingat WA..."
                 : "Kabari 4 Pasien via WA"}
           </span>

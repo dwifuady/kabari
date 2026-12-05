@@ -273,11 +273,11 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                opacity: interpolate(frame, [26, 38], [0, 1], {
+                opacity: interpolate(frame, [38, 54], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                 }),
-                translate: interpolate(frame, [26, 40], ["0px 24px", "0px 0px"], {
+                translate: interpolate(frame, [38, 58], ["0px 24px", "0px 0px"], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                   easing: Easing.spring({ damping: 200 }),
@@ -327,11 +327,11 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                opacity: interpolate(frame, [38, 50], [0, 1], {
+                opacity: interpolate(frame, [66, 82], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                 }),
-                translate: interpolate(frame, [38, 52], ["0px 24px", "0px 0px"], {
+                translate: interpolate(frame, [66, 86], ["0px 24px", "0px 0px"], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                   easing: Easing.spring({ damping: 200 }),
@@ -380,11 +380,11 @@ export const SceneSchedule: React.FC<Props> = ({ clinicName }) => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                opacity: interpolate(frame, [50, 62], [0, 1], {
+                opacity: interpolate(frame, [94, 110], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                 }),
-                translate: interpolate(frame, [50, 64], ["0px 24px", "0px 0px"], {
+                translate: interpolate(frame, [94, 114], ["0px 24px", "0px 0px"], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
                   easing: Easing.spring({ damping: 200 }),
